@@ -5,6 +5,11 @@ var publicationsGroups = [
         key: "primary",
         items: [
             {
+                year: "2026",
+                title: "Seasonal Environmental Variability and Asynchronous Changes in Dissolved Organic Matter in Lake Erhai.",
+                citation: "<i>Water</i>, 18(23), 2957."
+            },
+            {
                 year: "2025",
                 title: "Temporal Dynamics and Adaptive Mechanisms of Microbial Communities: Divergent Responses and Network Interactions.",
                 citation: "<i>Microbial Ecology</i>, 2025-09. <a href=\"https://link.springer.com/article/10.1007/s00248-025-02596-z\">Link</a>"
