@@ -7,7 +7,7 @@ var publicationsGroups = [
             {
                 year: "2026",
                 title: "Seasonal Environmental Variability and Asynchronous Changes in Dissolved Organic Matter in Lake Erhai.",
-                citation: "<i>Water</i>, 18(23), 2957."
+                citation: "<i>Water</i>, 18(23), 2957. <a href=\"https://www.mdpi.com/2073-4441/18/23/2957\">Link</a>"
             },
             {
                 year: "2025",
@@ -312,7 +312,7 @@ function renderStudents() {
     studentsData.forEach(function(student) {
         var card = document.createElement("article");
         card.className = "student-card";
-        card.innerHTML = "<img src=\"" + student.photo + "\" alt=\"" + student.name + "\">" +
+        card.innerHTML = "<img loading=\"lazy\" src=\"" + student.photo + "\" alt=\"" + student.name + "\">" +
             "<h3>" + student.name + "</h3>" +
             "<p class=\"student-summary\">" + student.summary + "</p>" +
             "<p class=\"student-role\"><strong>" + student.currentRole + "</strong></p>" +
@@ -574,7 +574,7 @@ function formatDate(dateString) {
 
 // 关闭菜单当点击菜单项时并渲染数据
 document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll(".menu a").forEach(function(item) {
+    document.querySelectorAll("#menu a").forEach(function(item) {
         item.addEventListener("click", function() {
             var menu = document.getElementById("menu");
             var menuIcon = document.querySelector(".menu-icon");

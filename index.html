@@ -3,85 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="description" content="Da Huo - Microbial Ecology Researcher at Hulunbuir University">
     <title>Da Huo · Microbial Ecology Researcher</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="stylesheet" href="CSS/home.css">
+    <link rel="stylesheet" href="CSS/publications.css">
 </head>
 <body>
-    <header class="site-topbar" aria-label="Site announcement">
-        <div class="container topbar-row">
-            <span class="topbar-title">Da Huo · Hulunbuir University,Inner Mongolia Province,China</span>
-            <a class="inline-link" href="CV(DaHUO).pdf">Download CV</a>
-        </div>
-    </header>
-
-    <nav class="site-nav" aria-label="Main navigation">
+    <nav class="main-nav" aria-label="Main navigation">
         <div class="container nav-inner">
-            <a class="brand-mark" href="#home" aria-label="Go to home">DH</a>
+            <a class="wordmark" href="#home" aria-label="Huo Lab home">
+                <img src="assets/mark.svg" alt="" width="42" height="42">Huo Lab
+            </a>
             <button class="menu-icon" type="button" onclick="toggleMenu()" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation menu">
                 <span></span>
             </button>
-            <ul id="menu" class="menu nav-list">
-                <li><a href="#home">Home</a></li>
+            <ul id="menu" class="nav-links">
+                <li><a href="#home" aria-current="location">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#project">Projects</a></li>
                 <li><a href="#students">Supervision</a></li>
-                <li><a href="#academic-identity">Academic Identity</a></li>
-                <li><a href="#academic-conference">Conference</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <details class="more-nav">
+                        <summary>More <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <ul>
+                            <li><a href="#academic-identity">Academic Identity</a></li>
+                            <li><a href="#academic-conference">Conference</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                        </ul>
+                    </details>
+                </li>
             </ul>
+            <a class="contact-link" href="#contact">
+                Contact <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
         </div>
     </nav>
 
     <main>
-        <section id="home" class="section hero" aria-labelledby="home-heading">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <span class="hero-kicker">Microbial Ecology &amp; Evolution</span>
-                    <h1 id="home-heading">Prof. Da Huo</h1>
-                    <p class="hero-lead">
-                        Microbial ecology researcher focusing on cyanobacterial diversity, ecosystem function, and genomics-driven insights that support resilient freshwater environments.
-                    </p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary" href="#contact">Connect</a>
-                        <a class="btn btn-ghost" href="CV(DaHUO).pdf">View Full CV</a>
+        <section id="home" aria-labelledby="home-heading">
+            <div class="ocean">
+                <canvas class="plankton" aria-hidden="true"></canvas>
+                <div class="container introduction">
+                    <div class="intro-copy">
+                        <p class="eyebrow">Microbial Ecology &amp; Evolution</p>
+                        <h1 id="home-heading">Prof. Da Huo</h1>
+                        <p class="affiliation">Associate Professor <span aria-hidden="true"></span> Hulunbuir University</p>
+                        <p class="intro-lead">I study cyanobacterial diversity, ecosystem function, and microbial genomes to understand how freshwater ecosystems respond to environmental change.</p>
+                        <div class="intro-actions">
+                            <a class="btn explore" href="#research">Explore research
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+                            </a>
+                            <a class="btn cv" href="CV(DaHUO).pdf" download>Download CV
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                    <dl class="hero-highlights" aria-label="Key focus areas">
-                        <div>
-                            <dt>Cyanobacterial Diversity</dt>
-                            <dd>Decoding how community assembly patterns influence ecosystem services in lakes and reservoirs.</dd>
+
+                    <figure class="microscope" aria-label="Interactive freshwater organism illustrations">
+                        <div class="field">
+                            <button class="specimen" type="button" aria-label="Magnify illustration" aria-pressed="false" title="Magnify illustration" disabled>
+                                <span class="lens">
+                                    <img src="assets/volvox.webp" data-name="Volvox" alt="Illustration of a spherical Volvox colony" width="1440" height="1440" fetchpriority="high">
+                                    <img src="assets/anabaena.webp" data-name="Anabaena" alt="Illustration of coiled Anabaena filaments" width="1440" height="1440" fetchpriority="low" hidden>
+                                    <img src="assets/microcystis.webp" data-name="Microcystis" alt="Illustration of a Microcystis colony" width="1440" height="1440" fetchpriority="low" hidden>
+                                </span>
+                                <svg class="zoom-indicator icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                                    <path d="m15.5 15.5 5 5M7.5 10.5h6"/>
+                                    <path class="plus" d="M10.5 7.5v6"/>
+                                </svg>
+                            </button>
                         </div>
-                        <div>
-                            <dt>Genomics &amp; Bioinformatics</dt>
-                            <dd>Integrating omics, evolutionary analyses, and environmental data to trace species adaptation.</dd>
-                        </div>
-                        <div>
-                            <dt>Ecosystem Stewardship</dt>
-                            <dd>Supporting monitoring and mitigation strategies for harmful blooms across China and beyond.</dd>
-                        </div>
-                    </dl>
+                        <button class="playback" type="button" aria-label="Pause animation" title="Pause animation">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="pause-symbol" d="M8 5v14M16 5v14"/>
+                                <path class="play-symbol" d="M7 4v16l13-8z"/>
+                            </svg>
+                        </button>
+                        <figcaption class="figure-controls">
+                            <button type="button" aria-label="Previous illustration" data-step="-1">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                            </button>
+                            <span class="figure-title" aria-live="polite" aria-atomic="true">
+                                <span>Fig. 01</span><i>Volvox</i>
+                            </span>
+                            <button type="button" aria-label="Next illustration" data-step="1">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                            </button>
+                        </figcaption>
+                    </figure>
                 </div>
-                <aside class="hero-panel" aria-label="Current highlights">
-                    <article class="panel-card">
-                        <h2>Current Role</h2>
-                        <p>Associate Professor<br>Hulunbuir University (2026 – )</p>
-                    </article>
-                    <article class="panel-card">
-                        <h2>Latest Publication</h2>
-                        <p><strong>2026:</strong> Huo, D.*, &amp; Guan, Y. (2026). Seasonal Environmental Variability and Asynchronous Changes in Dissolved Organic Matter in Lake Erhai. <i>Water</i>, 18(23), 2957.</p>
-                    </article>
-                    <article class="panel-card">
-                        <h2>Flagship Project</h2>
-                        <p>A multi-level response strategy for the adaptation of <i>Raphidiopsis raciborskii</i> to low temperature environments. China Postdoctoral Science Foundation, PI.</p>
-                    </article>
-                </aside>
+            </div>
+
+            <div class="container focus-links" aria-label="Key focus areas">
+                <a href="#diversity">
+                    <img src="assets/focus-diversity.svg" alt="" width="56" height="56">
+                    <div>
+                        <h2>Cyanobacterial Diversity</h2>
+                        <p>How microbial diversity shapes life in lakes and reservoirs.</p>
+                    </div>
+                </a>
+                <a href="#genomics">
+                    <img src="assets/focus-genomics.svg" alt="" width="56" height="56">
+                    <div>
+                        <h2>Genomics &amp; Bioinformatics</h2>
+                        <p>Tracing species adaptation through genomes and environmental data.</p>
+                    </div>
+                </a>
+                <a href="#ecosystems">
+                    <img src="assets/focus-ecosystem.svg" alt="" width="56" height="56">
+                    <div>
+                        <h2>Ecosystem Stewardship</h2>
+                        <p>Monitoring and mitigating harmful algal blooms in China and beyond.</p>
+                    </div>
+                </a>
             </div>
         </section>
 
@@ -98,17 +138,24 @@
                             <figcaption>Da Huo, Ph.D.</figcaption>
                         </figure>
                         <p>Dedicated to revealing how microbial networks respond to environmental change and translating findings into actionable guidance for stakeholders.</p>
-                        <a class="btn btn-outline" href="CV(DaHUO).pdf">Download CV</a>
+                        <a class="btn btn-outline" href="CV(DaHUO).pdf">View full CV</a>
                     </article>
                     <div class="about-details">
                         <div class="detail-block">
                             <h3>Experience</h3>
                             <ul class="timeline">
                                 <li>
+                                    <span class="timeline-year">2026 – present</span>
+                                    <div>
+                                        <strong>Associate Professor</strong><br>
+                                        Hulunbuir University, Inner Mongolia, China
+                                    </div>
+                                </li>
+                                <li>
                                     <span class="timeline-year">2021 – 2024</span>
                                     <div>
                                         <strong>Postdoctoral Special Research Assistant</strong><br>
-                                        Institute of hydrobiology, Chinese Academy of Sciences
+                                        Institute of Hydrobiology, Chinese Academy of Sciences
                                     </div>
                                 </li>
                             </ul>
@@ -151,6 +198,16 @@
                         </div>
                     </div>
                 </div>
+                <aside class="recent-work" aria-label="Current highlights">
+                    <div>
+                        <h3><a href="https://www.mdpi.com/2073-4441/18/23/2957">Latest publication ↗</a></h3>
+                        <p>Huo, D.*, &amp; Guan, Y. (2026). Seasonal Environmental Variability and Asynchronous Changes in Dissolved Organic Matter in Lake Erhai. <i>Water</i>, 18(23), 2957.</p>
+                    </div>
+                    <div>
+                        <h3><a href="#project">Flagship project ↗</a></h3>
+                        <p>A multi-level response strategy for the adaptation of <i>Raphidiopsis raciborskii</i> to low temperature environments. China Postdoctoral Science Foundation, PI.</p>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -161,15 +218,18 @@
                     <p>Current projects explore the formation of cyanobacterial diversity, its ecological impacts, and the genomic signatures that underpin adaptation across freshwater systems.</p>
                 </header>
                 <div class="card-grid three">
-                    <article class="info-card">
+                    <article class="info-card" id="diversity">
+                        <img src="assets/focus-diversity.svg" width="56" height="56" alt="">
                         <h3>Cyanobacterial Diversity</h3>
                         <p>Mapping species interactions and assembly processes to understand how diversity gradients regulate bloom dynamics.</p>
                     </article>
-                    <article class="info-card">
+                    <article class="info-card" id="genomics">
+                        <img src="assets/focus-genomics.svg" width="56" height="56" alt="">
                         <h3>Genomics &amp; Omics Integration</h3>
                         <p>Applying comparative and functional genomics to trace metabolic pathways and resilience strategies in key taxa.</p>
                     </article>
-                    <article class="info-card">
+                    <article class="info-card" id="ecosystems">
+                        <img src="assets/focus-ecosystem.svg" width="56" height="56" alt="">
                         <h3>Ecosystem Function</h3>
                         <p>Linking microbial processes to nutrient cycling and water quality, informing mitigation strategies for harmful blooms.</p>
                     </article>
@@ -261,7 +321,6 @@
                     <ul>
                         <li><a href="https://www.researchgate.net/profile/Da-Huo-11">ResearchGate</a></li>
                         <li><a href="https://x.com/ErebusHD">Twitter</a></li>
-                        <li><a href="your-linkedin-profile">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
@@ -271,9 +330,12 @@
     <footer class="site-footer" aria-label="Site footer">
         <div class="container">
             <p>&copy; 2024 Da Huo. All rights reserved.</p>
+            <a href="#home">Back to top ↑</a>
         </div>
     </footer>
 
     <script src="script/script.js"></script>
+    <script src="script/home.js"></script>
+    <script src="script/publications.js"></script>
 </body>
 </html>
