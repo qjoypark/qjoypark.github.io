@@ -81,6 +81,11 @@ var publicationsGroups = [
         key: "collaborative",
         items: [
             {
+                year: "2026",
+                title: "Response of sediment phosphorus forms in lakesides to drying-rewetting cycles.",
+                citation: "<i>Water Research X</i>, 31, 100529. <a href=\"https://doi.org/10.1016/j.wroa.2026.100529\">Link</a>"
+            },
+            {
                 year: "2025",
                 title: "Morphology and phylogeny of the centrohelid heliozoans Raphidocystidae and their ability to consume cyanobacteria.",
                 citation: "<i>Plos One</i>, e0322585. <a href=\"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0322585\">Link</a>"

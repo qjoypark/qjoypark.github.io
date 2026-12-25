@@ -33,6 +33,7 @@ function setupNavigation() {
         nav.style.setProperty('--progress', Math.max(0, Math.min(scrollY / end, 1)));
     }
     addEventListener('scroll', update, { passive: true });
+    addEventListener('hashchange', update);
     new ResizeObserver(update).observe(document.body);
     update();
 
@@ -70,7 +71,7 @@ function revealSections(motion) {
             ], { duration: 560, easing: 'cubic-bezier(.2,.7,.25,1)' });
         }
     });
-    document.querySelectorAll('.section-header, .info-card, .student-card, .recent-work, .about-grid, .contact-card, .profile-focus > div')
+    document.querySelectorAll('.section-header, .info-card, .team-major, .student-card, .recent-work, .about-grid, .contact-card, .profile-focus > div')
         .forEach(item => observer.observe(item));
 }
 
