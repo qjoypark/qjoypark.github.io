@@ -179,7 +179,7 @@ var studentsData = [
     },
     {
         name: "Tao Zheng",
-        photo: "students/Tao-Zheng.jpg",
+        photo: "students/tao-zheng.webp",
         focus: "Plankton ecology · Molecular taxonomy · Water-quality diagnostics",
         summary: "M.Sc. aquaculture graduate with extensive field sampling experience and expertise in cyanobacterial genetic diversity and phytoplankton monitoring.",
         currentRole: "Recent Graduate, Tianjin Agricultural University (M.Sc. Aquaculture, 2017-2020)",

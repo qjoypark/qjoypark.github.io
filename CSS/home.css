@@ -351,7 +351,7 @@ button { font: inherit; cursor: pointer; }
     height: 1px;
     background: #defbf981;
 }
-.figure-controls button, .playback {
+.figure-controls :is(button, a), .playback {
     display: grid;
     place-items: center;
     background: #07233240;
@@ -363,11 +363,11 @@ button { font: inherit; cursor: pointer; }
     border-radius: 50%;
     transition: background-color .26s, border-color .26s, transform .26s;
 }
-.figure-controls button:hover, .playback:hover {
+.figure-controls :is(button, a):hover, .playback:hover {
     background: #66e3ca2b;
     border-color: var(--mint);
 }
-.figure-controls button:active, .playback:active { transform: scale(.9); }
+.figure-controls :is(button, a):active, .playback:active { transform: scale(.9); }
 .playback { position: absolute; right: 0; bottom: 0; }
 .playback svg { stroke-width: 2.5; width: 16px; }
 .play-symbol, .paused .pause-symbol, .ocean:not(.ready) :is(.playback, .figure-controls button) { display: none; }
@@ -551,7 +551,7 @@ button { font: inherit; cursor: pointer; }
     .zoom-indicator { width: 1.9rem; height: 1.9rem; padding: .35rem; }
     .microscope { gap: 1.35rem; }
     .microscope::before { width: 152%; margin-top: -76%; left: -26%; }
-    .figure-controls button, .playback { width: 38px; height: 38px; }
+    .figure-controls :is(button, a), .playback { width: 38px; height: 38px; }
     .focus-links, .recent-work, #projects-list, .students-grid { grid-template-columns: 1fr; gap: 1.5rem; }
     .focus-links a { flex-direction: row; padding: 0; gap: 1rem; }
     .focus-links a + a { border: 0; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }

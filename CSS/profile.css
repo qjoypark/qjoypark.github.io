@@ -1,0 +1,117 @@
+/* The portrait shares the homepage's illuminated frame, with natural photo colors. */
+.introduction {
+    grid-template-columns: 56% 44%;
+    padding-block: clamp(3rem, 4.5vw, 4.8rem) clamp(2rem, 3vw, 3rem);
+}
+.intro-copy h1 { font-size: clamp(4rem, 7.1vw, 6.4rem); }
+.intro-lead { max-width: min(95%, 36rem); }
+.portrait { gap: 2rem; }
+.portrait::before { opacity: .2; }
+.portrait .field { width: min(78%, 378px); mix-blend-mode: normal; }
+.portrait-frame {
+    position: absolute;
+    inset: 4.5%;
+    border: 1px solid #9ef2dfb3;
+    border-radius: 50%;
+    background-color: #103440;
+    box-shadow: 0 0 0 8px #57e4dc10, 0 16px 36px #00161f70;
+    overflow: hidden;
+}
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 10%;
+    animation: rise .72s ease-out;
+}
+
+/* Reframe wider shots without changing the source photos. */
+.portrait-frame img[src$="yuying-guan.jpg"] { scale: 1.12; object-position: 50% 3%; }
+.portrait-frame img[src$="Qi-Cao.jpg"] { scale: 1.68; transform-origin: 50% 18%; }
+.profile-switch[hidden] { display: none; }
+.profile-switch span {
+    padding-inline: .65rem;
+    font-size: .75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+    color: var(--mint);
+    letter-spacing: .14em;
+}
+.profile-focus {
+    display: grid;
+    grid-template-columns: 1fr 1.11fr 1fr;
+    padding-block: clamp(2.25rem, 3.4vw, 3.5rem);
+}
+.profile-focus > div { padding-inline: clamp(1.25rem, 2.2vw, 2.2rem); }
+.profile-focus > div:first-child { padding-left: 0; }
+.profile-focus > div:last-child { padding-right: 0; }
+.profile-focus > div + div { border-left: 1px solid var(--color-border); }
+.profile-focus dt {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: .8rem;
+    font: 550 clamp(1.3rem, 1.65vw, 1.48rem)/1.15 var(--font-heading);
+    letter-spacing: -.025em;
+}
+.profile-focus img { flex: none; transition: transform .38s; }
+.profile-focus > div:hover img { transform: translateY(-3px) rotate(-7deg); }
+dd { margin: 0; font-size: .97rem; color: var(--color-text-light); }
+
+.education .section-stack { grid-template-columns: 36% 1fr; gap: 8%; }
+.profile-facts {
+    display: grid;
+    gap: 1rem;
+    margin: 1.6rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+.profile-facts dt { font-weight: 650; color: var(--color-primary); }
+.timeline { align-content: start; gap: 1.8rem; }
+.timeline li { grid-template-columns: 8.4rem 1fr; padding-left: 1.4rem; }
+.timeline-year { letter-spacing: 0; }
+.card-grid.two { grid-template-columns: 1fr 1fr; }
+.contact-grid { gap: 1.25rem; grid-template-columns: 1fr 1.35fr 1fr; }
+.contact-card { overflow-wrap: anywhere; }
+@media (max-width: 1080px) and (min-width: 741px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .contact-card:nth-child(2) { grid-area: 1 / 2 / 3; }
+}
+@media (min-width: 42.01rem) {
+    .pub-card { grid-template-columns: 6rem minmax(0, 1fr) auto; }
+}
+@media (max-width: 1080px) {
+    .profile-focus dt { align-items: start; flex-direction: column; }
+    .education .section-stack { gap: 5%; }
+    .timeline li { grid-template-columns: 1fr; gap: .28rem; }
+    .affiliation { font-size: .94rem; }
+}
+@media (max-width: 860px) {
+    .profile-focus dt { font-size: 1.19rem; }
+    .affiliation { font-size: .87rem; }
+    .profile-switch span { padding-inline: .25rem; }
+}
+@media (max-width: 740px) {
+    .introduction { display: flex; flex-direction: column; padding-block: 2.2rem 1.5rem; }
+    .portrait { width: 100%; order: -1; gap: 1.45rem; }
+    .portrait .field { width: clamp(155px, 46vw, 220px); }
+    .portrait::before { width: 136%; margin-top: -68%; left: -18%; }
+    .intro-copy { padding-bottom: 1rem; }
+    .intro-copy h1 { font-size: clamp(2.8rem, 13vw, 4.8rem); }
+    .affiliation { font-size: clamp(.73rem, 3.42vw, 1rem); }
+    .intro-lead { max-width: 30rem; }
+    .profile-focus, .education .section-stack, .card-grid.two, .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .profile-focus > div { padding: 0; }
+    .profile-focus > div + div { border: 0; border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
+    .profile-focus dt { align-items: center; flex-direction: row; font-size: 1.3rem; }
+    .profile-focus img { width: 42px; height: 42px; }
+    .timeline { margin-top: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portrait-frame img { animation: none; }
+    .profile-focus > div:hover img { transform: none; }
+}

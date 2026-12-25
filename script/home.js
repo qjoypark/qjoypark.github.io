@@ -1,7 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     setupNavigation();
-    setupMicroscope(motion);
+    const ocean = document.querySelector('.ocean');
+    setupOcean(ocean, motion);
+    if (ocean.querySelector('.specimen')) setupMicroscope(ocean);
+    if (ocean.querySelector('.profile-switch')) setupProfileLinks(ocean);
     revealSections(motion);
 });
 
@@ -15,14 +18,16 @@ function setupNavigation() {
 
     function update() {
         const end = document.documentElement.scrollHeight - innerHeight;
-        const limit = nav.offsetHeight + Math.min(innerHeight * .23, 180);
-        const index = scrollY >= end - 2 ? sections.length - 1 :
-            sections.findLastIndex(section => section.getBoundingClientRect().top <= limit);
-        const active = links[Math.max(0, index)];
-        if (active !== current) {
-            current?.removeAttribute('aria-current');
-            active.setAttribute('aria-current', 'location');
-            current = active;
+        if (sections.length) {
+            const limit = nav.offsetHeight + Math.min(innerHeight * .23, 180);
+            const index = scrollY >= end - 2 ? sections.length - 1 :
+                sections.findLastIndex(section => section.getBoundingClientRect().top <= limit);
+            const active = links[Math.max(0, index)];
+            if (active !== current) {
+                current?.removeAttribute('aria-current');
+                active.setAttribute('aria-current', 'location');
+                current = active;
+            }
         }
         nav.classList.toggle('scrolled', scrollY > 12);
         nav.style.setProperty('--progress', Math.max(0, Math.min(scrollY / end, 1)));
@@ -65,20 +70,34 @@ function revealSections(motion) {
             ], { duration: 560, easing: 'cubic-bezier(.2,.7,.25,1)' });
         }
     });
-    document.querySelectorAll('.section-header, .info-card, .student-card, .recent-work, .about-grid, .contact-card')
+    document.querySelectorAll('.section-header, .info-card, .student-card, .recent-work, .about-grid, .contact-card, .profile-focus > div')
         .forEach(item => observer.observe(item));
 }
 
-function setupMicroscope(motion) {
-    const ocean = document.querySelector('.ocean');
+// Keep the profile order in sync with the Supervision section on the homepage.
+function setupProfileLinks(ocean) {
+    const controls = ocean.querySelector('.profile-switch');
+    const total = studentsData.length;
+    const index = studentsData.findIndex(student => new URL('../' + student.page, location.href).pathname === location.pathname);
+    if (index < 0 || total < 2) return;
+    for (const link of controls.querySelectorAll('[rel]')) {
+        const previous = link.rel === 'prev';
+        const student = studentsData[(index + (previous ? -1 : 1) + total) % total];
+        link.href = '../' + student.page;
+        link.title = (previous ? 'Previous profile · ' : 'Next profile · ') + student.name;
+        link.setAttribute('aria-label', link.title);
+    }
+    const number = n => String(n).padStart(2, '0');
+    controls.querySelector('span').textContent = 'Profile ' + number(index + 1) + ' / ' + number(total);
+    controls.hidden = false;
+}
+
+function setupMicroscope(ocean) {
     const figure = ocean.querySelector('.microscope');
     const specimen = figure.querySelector('.specimen');
     const images = [...specimen.querySelectorAll('img')];
     const caption = figure.querySelector('.figure-title');
-    const playback = ocean.querySelector('.playback');
     let index = 0;
-    let paused = motion.matches;
-    let inView = true;
 
     function setZoomCenter(event) {
         const rect = specimen.getBoundingClientRect();
@@ -133,7 +152,20 @@ function setupMicroscope(motion) {
             setZoomCenter(event);
         }
     });
+}
 
+function setupOcean(ocean, motion) {
+    const playback = ocean.querySelector('.playback');
+    const pauseKey = 'water-animation-paused';
+    function initialPause() {
+        try {
+            return motion.matches || sessionStorage.getItem(pauseKey) === 'true';
+        } catch {
+            return motion.matches;
+        }
+    }
+    let paused = initialPause();
+    let inView = true;
     const setRunning = waterParticles(ocean);
     function sync() {
         const visible = inView && !document.hidden;
@@ -144,8 +176,14 @@ function setupMicroscope(motion) {
         playback.setAttribute('aria-label', label);
         setRunning(!paused && visible);
     }
-    playback.addEventListener('click', () => { paused = !paused; sync(); });
-    motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+    playback.addEventListener('click', () => {
+        paused = !paused;
+        sync();
+        try {
+            sessionStorage.setItem(pauseKey, String(paused));
+        } catch { /* Pause still works when storage is disabled. */ }
+    });
+    motion.addEventListener('change', () => { paused = initialPause(); sync(); });
     document.addEventListener('visibilitychange', sync);
     new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
